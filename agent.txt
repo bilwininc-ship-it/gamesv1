@@ -1,0 +1,1745 @@
+# 🎮 FIGHTER VS - Eksiksiz Oyun Geliştirme Görev Listesi
+
+## 📋 Genel Proje Yapısı
+
+**Not**: Her bölüm bağımsız bir agent tarafından geliştirilecek. Her agent sadece kendi bölümüne odaklanmalı.
+
+---
+
+# 🔥 BÖLÜM 1: SPLASH SCREEN & INTRO (Açılış Ekranı)
+
+## 📱 Agent Görevi: İlk Giriş Deneyimi
+
+### **Dosya Lokasyonu**: `lib/features/splash/`
+
+### **Görev Listesi**:
+
+1. ✅ **Splash Logo Component** (`splash_logo.dart`)
+   - Oyun logosunu merkeze yerleştir
+   - Fade-in animasyonu ekle (2 saniye)
+   - Glow efekti uygula
+
+2. ✅ **Loading Progress Bar** (`splash_page.dart`)
+   - Can barı stilinde yükleme çubuğu
+   - Asset yükleme ilerlemesini göster
+   - %0-100 animasyonu
+
+3. ✅ **Background Animation**
+   - Paralaks efektli arka plan
+   - Yavaş hareket eden bulutlar/duman
+   - Gradient animasyonu
+
+4. ✅ **Sound Initialization**
+   - Arka plan müziği ön-yükleme
+   - Ses efektlerini cache'e alma
+   - Volume ayarlarını kontrol
+
+5. ✅ **Asset Pre-loading**
+   - Tüm karakter sprite'larını yükle
+   - UI elementlerini yükle
+   - Arka plan görsellerini yükle
+
+6. ✅ **Version Display**
+   - Sağ alt köşede versiyon numarası
+   - "v1.0.0" formatında
+
+7. ✅ **Company Logo Animation**
+   - İlk 1 saniye stüdyo logosu
+   - Fade out geçişi
+
+8. ✅ **Navigation Setup**
+   - 3 saniye sonra otomatik Ana Menü'ye geçiş
+   - "Tap to continue" butonu (isteğe bağlı hızlandırma)
+
+9. ✅ **Error Handling**
+   - Asset yükleme hatası durumunda retry mekanizması
+   - Kullanıcıya hata mesajı göster
+
+10. ✅ **Analytics Initialization**
+    - Firebase Analytics başlat
+    - İlk oturum olayını kaydet
+
+11. ✅ **System Permissions Check**
+    - Ses izni
+    - Depolama izni (kayıt için)
+
+12. ✅ **Orientation Lock**
+    - Landscape modunu zorla
+    - Portrait modu devre dışı bırak
+
+13. ✅ **First Launch Detection**
+    - İlk açılış mı kontrol et
+    - Tutorial flag'i ayarla
+
+14. ✅ **Cache Warmup**
+    - Shader'ları ön-derle
+    - Texture atlas'ları hazırla
+
+15. ✅ **Transition Effect**
+    - Fade to black geçişi
+    - Main Menu'ye yumuşak geçiş
+
+---
+
+# 🏠 BÖLÜM 2: MAIN MENU / DASHBOARD (Ana Menü)
+
+## 📱 Agent Görevi: Ana Navigasyon ve Kullanıcı Arayüzü
+
+### **Dosya Lokasyonu**: `lib/features/menu/`
+
+### **Görev Listesi**:
+
+16. ✅ **Menu Layout Design** (`main_menu_page.dart`)
+    - Dikey buton yerleşimi
+    - Merkez hizalama
+    - Responsive tasarım
+
+17. ✅ **Animated Background** (`background_animation.dart`)
+    - Fighting arena arka planı
+    - Paralaks katmanları
+    - Parçacık efektleri
+
+18. ✅ **PLAY Button** (`menu_button.dart`)
+    - Büyük, belirgin tasarım
+    - Hover/press animasyonu
+    - Ses feedback'i
+    - Character Select'e yönlendir
+
+19. ✅ **TRAINING Button**
+    - Tutorial moduna git
+    - Practice arena'ya yönlendir
+    - İkon: Dummy hedef
+
+20. ✅ **SHOP Button**
+    - Karakter unlock sistemi
+    - Skin satın alma
+    - İkon: Altın/gem
+
+21. ✅ **SETTINGS Button**
+    - Settings sayfasına git
+    - İkon: Dişli
+
+22. ✅ **LEADERBOARD Button**
+    - Online sıralama
+    - İkon: Trophy
+
+23. ✅ **PROFILE Button**
+    - Kullanıcı istatistikleri
+    - Achievements
+    - İkon: Avatar
+
+24. ✅ **Button Hover Effects**
+    - Scale animation (1.0 → 1.1)
+    - Glow efekti
+    - Sound effect
+
+25. ✅ **Music Toggle**
+    - Sağ üst köşe
+    - On/Off switcher
+    - Volume slider
+
+26. ✅ **Notification Badge**
+    - Yeni güncellemeler
+    - Daily rewards
+    - Kırmızı nokta göstergesi
+
+27. ✅ **Version Info**
+    - Sol alt köşe
+    - Build numarası
+
+28. ✅ **Social Media Buttons**
+    - Discord linki
+    - YouTube linki
+    - Instagram linki
+
+29. ✅ **Daily Login Reward Popup**
+    - Gün sayacı
+    - Ödül görseli
+    - Claim butonu
+
+30. ✅ **News Ticker**
+    - Alt kısımda kayan yazı
+    - Turnuva duyuruları
+    - Güncelleme notları
+
+31. ✅ **Character Preview**
+    - Menü arka planında animasyonlu karakter
+    - Idle stance
+    - Random karakter seçimi
+
+32. ✅ **Particles System**
+    - Arka planda uçuşan embers
+    - Işık efektleri
+
+33. ✅ **BLoC State Management** (`menu_bloc.dart`)
+    - Button states
+    - Navigation events
+    - Loading states
+
+34. ✅ **Navigation Router**
+    - GoRouter entegrasyonu
+    - Deep linking desteği
+
+35. ✅ **Analytics Tracking**
+    - Button click events
+    - Screen view duration
+
+---
+
+# 👥 BÖLÜM 3: CHARACTER SELECT (Karakter Seçimi)
+
+## 📱 Agent Görevi: Karakter Seçim Sistemi
+
+### **Dosya Lokasyonu**: `lib/features/character_select/`
+
+### **Görev Listesi**:
+
+36. ✅ **Character Grid Layout** (`character_select_page.dart`)
+    - 3x2 grid (6 karakter)
+    - Horizontal scroll
+    - Card-based design
+
+37. ✅ **Character Card Component** (`character_card.dart`)
+    - Karakter portresi
+    - İsim etiketi
+    - Lock/Unlock durumu
+    - Rarity border (Common/Rare/Epic/Legendary)
+
+38. ✅ **Lock Mechanism**
+    - Kilit ikonu overlay
+    - Unlock gereksinimi göster
+    - Disabled state
+
+39. ✅ **Character Preview** (`character_preview.dart`)
+    - Büyük boy 3D karakter modeli
+    - Idle animasyonu
+    - 360° rotasyon (swipe ile)
+
+40. ✅ **Stats Display** (`stats_display.dart`)
+    - Health: Progress bar
+    - Attack: Progress bar
+    - Defense: Progress bar
+    - Speed: Progress bar
+    - Special: Progress bar
+
+41. ✅ **Special Moves List**
+    - Hareket isimleri
+    - Kombo tuşları (↓↘→ + Punch)
+    - Damage değerleri
+    - Cooldown süreleri
+
+42. ✅ **Character Bio**
+    - Kısa hikaye
+    - Yaş/Boy/Kilo
+    - Fighting style
+
+43. ✅ **Skin Selector**
+    - Alt kısımda skin thumbnail'leri
+    - Varsayılan + unlock edilmiş skinler
+    - Preview değişimi
+
+44. ✅ **Sound Preview**
+    - Karakter seçildiğinde voice line
+    - "Ready to fight!" gibi
+
+45. ✅ **Favorite System**
+    - Yıldız ikonu
+    - Favorilere ekle/çıkar
+    - Favoriler başa gelsin
+
+46. ✅ **Filter Buttons**
+    - All / Unlocked / Locked
+    - Role filter (Tank/Assassin/Mage)
+
+47. ✅ **Search Bar**
+    - Karakter ismi ara
+    - Real-time filtering
+
+48. ✅ **Random Select Button**
+    - Rastgele karakter seç
+    - Dice ikonu
+    - Animasyonlu shuffle
+
+49. ✅ **Player 1 vs Player 2 Selection**
+    - Split screen mode
+    - Sol taraf: Player 1
+    - Sağ taraf: Player 2
+
+50. ✅ **Ready Button**
+    - Her iki oyuncu seçimi yaptığında aktif
+    - Glow animasyonu
+    - Fight Page'e geçiş
+
+51. ✅ **Back Button**
+    - Sol üst köşe
+    - Main Menu'ye dön
+    - Confirmation dialog
+
+52. ✅ **Character Unlock Animation**
+    - Ilk unlock anında kutlama
+    - Confetti efekti
+    - Reward gösterimi
+
+53. ✅ **BLoC Implementation** (`character_select_bloc.dart`)
+    - Character selection state
+    - Unlock state management
+    - Filter state
+
+54. ✅ **Repository Pattern** (`character_repository.dart`)
+    - Get all characters
+    - Get unlocked characters
+    - Save selection
+
+55. ✅ **Local Data Source** (`character_local_datasource.dart`)
+    - Hive database
+    - Character unlock data
+    - Favorite list storage
+
+56. ✅ **Character Model** (`character_model.dart`)
+    - JSON serialization
+    - fromJson / toJson
+    - Equatable implementation
+
+57. ✅ **Asset Loading**
+    - Character sprites lazy loading
+    - Thumbnail caching
+    - Memory optimization
+
+58. ✅ **Haptic Feedback**
+    - Karakter seçiminde vibration
+    - Ready button feedback
+
+59. ✅ **Tutorial Overlay**
+    - İlk girişte rehber
+    - Swipe to rotate hint
+    - Tap to select hint
+
+60. ✅ **Analytics Events**
+    - Character selected
+    - Time spent on character
+    - Most picked character
+
+---
+
+# ⚔️ BÖLÜM 4: FIGHT SCENE (Dövüş Sahnesi)
+
+## 📱 Agent Görevi: Ana Oyun Mekaniği
+
+### **Dosya Lokasyonu**: `lib/features/fight/` + `lib/features/game_engine/`
+
+### **Görev Listesi**:
+
+61. ✅ **Game World Setup** (`game_world.dart`)
+    - Flame game initialization
+    - Camera setup
+    - World boundaries
+
+62. ✅ **Arena Background** (`background_component.dart`)
+    - Parallax layers (5 katman)
+    - Background scroll
+    - Atmospheric effects
+
+63. ✅ **Fighter Component** (`fighter_component.dart`)
+    - SpriteAnimationComponent base
+    - Collision hitbox
+    - Position component
+
+64. ✅ **Player 1 Initialization**
+    - Sol taraf spawn (x: -200)
+    - Sağa bakıyor
+    - Health: 100
+
+65. ✅ **Player 2 Initialization**
+    - Sağ taraf spawn (x: +200)
+    - Sola bakıyor
+    - Health: 100
+
+66. ✅ **Health Bar System** (`health_bar_widget.dart`)
+    - Sol üst: Player 1 (mavi)
+    - Sağ üst: Player 2 (kırmızı)
+    - Smooth decrease animation
+    - Damage flash effect
+
+67. ✅ **Energy Bar System** (`energy_bar_widget.dart`)
+    - Health bar altında
+    - Cyan renk
+    - Özel hareket için gerekli
+    - Zaman içinde dolar
+
+68. ✅ **Round Indicator** (`round_indicator_widget.dart`)
+    - Ortada "ROUND 1", "ROUND 2", "ROUND 3"
+    - Win indicator (★★★)
+    - Timer (99 saniye)
+
+69. ✅ **Timer Widget** (`timer_widget.dart`)
+    - Countdown: 99 → 0
+    - Kırmızı flash (son 10 saniye)
+    - Time over: Round biter
+
+70. ✅ **Input System** (`input_system.dart`)
+    - Touchscreen joystick
+    - Button inputs (6 buton)
+    - Gesture detector
+    - Multi-touch support
+
+71. ✅ **Control Pad** (`control_pad.dart`)
+    - Sol: Joystick (Movement)
+    - Sağ: 6 action button
+      - PUNCH (Light)
+      - PUNCH (Heavy)
+      - KICK (Light)
+      - KICK (Heavy)
+      - BLOCK
+      - SPECIAL
+
+72. ✅ **Movement Behavior** (`movement_behavior.dart`)
+    - Walk forward/backward
+    - Jump
+    - Crouch
+    - Dash
+
+73. ✅ **Attack Behavior** (`attack_behavior.dart`)
+    - Light punch (hızlı, az hasar)
+    - Heavy punch (yavaş, çok hasar)
+    - Light kick
+    - Heavy kick
+    - Attack cooldown
+
+74. ✅ **Block Behavior** (`block_behavior.dart`)
+    - Block stance
+    - Damage reduction %50
+    - Cannot attack while blocking
+
+75. ✅ **Special Move Behavior** (`special_move_behavior.dart`)
+    - Energy bar %100 gerekli
+    - Unique animation
+    - High damage (30-40 HP)
+    - Screen shake effect
+
+76. ✅ **Combo System** (`check_combo.dart`)
+    - 3-hit combo detection
+    - Combo counter UI
+    - Bonus damage
+    - "COMBO!" text popup
+
+77. ✅ **Animation System** (`animation_system.dart`)
+    - Idle
+    - Walk
+    - Jump
+    - Punch (light/heavy)
+    - Kick (light/heavy)
+    - Block
+    - Hit (stun)
+    - Knocked down
+    - Victory pose
+
+78. ✅ **Sprite Manager** (`sprite_manager.dart`)
+    - Load sprite sheets
+    - Animation frame data
+    - SpriteAnimation generation
+
+79. ✅ **Collision System** (`collision_system.dart`)
+    - Hitbox detection
+    - Attack range calculation
+    - Block detection
+
+80. ✅ **Physics System** (`physics_system.dart`)
+    - Forge2D integration
+    - Gravity
+    - Jump physics
+    - Knockback force
+
+81. ✅ **AI System** (`ai_system.dart`) - CPU Opponent
+    - Decision tree
+    - Attack patterns
+    - Defense logic
+    - Difficulty levels (Easy/Medium/Hard)
+
+82. ✅ **Damage Calculation** (`calculate_damage.dart`)
+    - Base damage
+    - Critical hit (10% chance, 2x damage)
+    - Defense modifier
+    - Update health
+
+83. ✅ **Particle Effects** (`particle_effect_component.dart`)
+    - Hit sparks
+    - Dust clouds
+    - Energy aura (special move)
+    - Blood/sweat droplets
+
+84. ✅ **Projectile System** (`projectile_component.dart`)
+    - Fireball
+    - Energy blast
+    - Collision detection
+    - Despawn on hit
+
+85. ✅ **Camera Controller** (`camera_controller.dart`)
+    - Follow fighters
+    - Zoom in/out based on distance
+    - Screen shake on heavy hits
+
+86. ✅ **Sound Effects** (`audio_manager.dart`)
+    - Punch sounds (light/heavy)
+    - Kick sounds
+    - Block sound
+    - Hit impact
+    - Special move sound
+    - KO voice
+
+87. ✅ **Round System** (`update_round.dart`)
+    - Round 1, 2, 3
+    - Best of 3
+    - Round reset
+    - Health refill
+
+88. ✅ **KO Detection**
+    - Health = 0
+    - "K.O." text animation
+    - Slow motion effect
+    - Victory pose
+
+89. ✅ **Time Over**
+    - Timer = 0
+    - Highest health wins
+    - Draw durumunda overtime
+
+90. ✅ **Victory Screen**
+    - Winner announcement
+    - Winner pose animation
+    - Loser knocked down
+    - Stat summary
+
+91. ✅ **Pause Menu** (`pause_menu.dart`)
+    - Pause button (sağ üst)
+    - Resume
+    - Restart
+    - Settings
+    - Quit to menu
+
+92. ✅ **FPS Counter** (Debug)
+    - Sol üst köşe
+    - Performance monitoring
+
+93. ✅ **BLoC Fight State** (`fight_bloc.dart`)
+    - Fighting state
+    - Paused state
+    - Round over state
+    - Game over state
+
+94. ✅ **Rewarded Ad Integration**
+    - Continue after KO
+    - +1 extra round
+    - Restore 50% health
+
+95. ✅ **Interstitial Ad**
+    - Match bitiminde göster
+    - 3 maçta 1
+
+96. ✅ **Performance Optimization**
+    - Object pooling (particles)
+    - Sprite batching
+    - Frame rate lock (60 FPS)
+
+97. ✅ **Tutorial Mode**
+    - On-screen hints
+    - Move prompts
+    - Practice dummy
+
+98. ✅ **Replay System**
+    - Son maçı kaydet
+    - Replay button
+    - Share replay
+
+99. ✅ **Haptic Feedback**
+    - Her vuruşta vibration
+    - Heavy attack: güçlü vibration
+
+100. ✅ **Analytics Tracking**
+     - Fight duration
+     - Moves used
+     - Winner/loser
+     - KO or time over
+
+---
+
+# ⚙️ BÖLÜM 5: SETTINGS (Ayarlar)
+
+## 📱 Agent Görevi: Kullanıcı Tercihleri
+
+### **Dosya Lokasyonu**: `lib/features/settings/`
+
+### **Görev Listesi**:
+
+101. ✅ **Settings Page Layout** (`settings_page.dart`)
+     - List view
+     - Kategorize sections
+
+102. ✅ **Audio Section**
+     - Master volume slider
+     - Music volume slider
+     - SFX volume slider
+
+103. ✅ **Volume Slider Widget** (`volume_slider.dart`)
+     - 0-100 range
+     - Real-time preview
+     - Save to SharedPreferences
+
+104. ✅ **Graphics Section**
+     - Quality toggle (Low/Medium/High)
+     - Particle effects on/off
+     - Shadow quality
+
+105. ✅ **Graphics Toggle** (`graphics_toggle.dart`)
+     - Switch widget
+     - Visual indicator
+
+106. ✅ **Controls Section**
+     - Button layout (Default/Custom)
+     - Joystick sensitivity
+     - Vibration on/off
+
+107. ✅ **Control Config** (`control_config.dart`)
+     - Button position editor
+     - Drag-and-drop
+     - Reset to default
+
+108. ✅ **Language Selection**
+     - Dropdown menu
+     - English, Türkçe, Español, etc.
+     - Localization support
+
+109. ✅ **Account Section**
+     - Player name
+     - Avatar selection
+     - Link Google/Facebook
+
+110. ✅ **Privacy Settings**
+     - Analytics opt-in/out
+     - Personalized ads toggle
+
+111. ✅ **Notifications**
+     - Daily reward reminder
+     - Tournament notifications
+     - Update alerts
+
+112. ✅ **About Section**
+     - Version info
+     - Credits
+     - Terms of Service
+     - Privacy Policy
+
+113. ✅ **Reset Progress Button**
+     - Confirmation dialog
+     - Clear all data
+     - Restart game
+
+114. ✅ **Back Button**
+     - Return to menu
+     - Auto-save settings
+
+115. ✅ **BLoC Settings State** (`settings_bloc.dart`)
+     - Load settings
+     - Update settings
+     - Save settings
+
+116. ✅ **Repository** (`settings_repository.dart`)
+     - Get settings
+     - Update settings
+
+117. ✅ **Local Storage** (`settings_model.dart`)
+     - SharedPreferences
+     - JSON serialization
+
+118. ✅ **Default Settings**
+     - First launch defaults
+     - Factory reset values
+
+119. ✅ **Validation**
+     - Player name length check
+     - Invalid character filter
+
+120. ✅ **Analytics**
+     - Settings changed events
+     - Most used settings
+
+---
+
+# 🛍️ BÖLÜM 6: SHOP / STORE (Mağaza)
+
+## 📱 Agent Görevi: Karakter/Skin/Item Satın Alma
+
+### **Dosya Lokasyonu**: `lib/features/shop/`
+
+### **Görev Listesi**:
+
+121. ✅ **Shop Page Layout** (`shop_page.dart`)
+     - Tab bar (Characters/Skins/Items)
+     - Currency display (Coins/Gems)
+
+122. ✅ **Currency Widget**
+     - Coin icon + amount
+     - Gem icon + amount
+     - + button (buy more)
+
+123. ✅ **Characters Tab**
+     - Locked character cards
+     - Price tag
+     - Purchase button
+
+124. ✅ **Skins Tab**
+     - Character skin previews
+     - Rarity labels
+     - Equip/Buy buttons
+
+125. ✅ **Items Tab**
+     - Boost items
+     - Energy refills
+     - XP doublers
+
+126. ✅ **Item Card Component**
+     - Thumbnail
+     - Name
+     - Description
+     - Price
+     - Stock (if limited)
+
+127. ✅ **Purchase Flow**
+     - Tap to buy
+     - Confirmation dialog
+     - Currency deduction
+     - Success animation
+
+128. ✅ **Insufficient Funds**
+     - Red highlight
+     - "Not enough coins" message
+     - Redirect to currency purchase
+
+129. ✅ **Currency Purchase**
+     - IAP integration (Flutter in_app_purchase)
+     - Price tiers
+       - 100 Gems - $0.99
+       - 500 Gems - $4.99
+       - 1200 Gems - $9.99
+
+130. ✅ **Daily Deals**
+     - Limited-time offers
+     - Countdown timer
+     - Discount badge
+
+131. ✅ **Free Rewards**
+     - Watch rewarded ad → Get 50 coins
+     - Daily spin wheel
+
+132. ✅ **Spin Wheel Component**
+     - Prize segments
+     - Spin animation
+     - Reward claim
+
+133. ✅ **Inventory System**
+     - Owned items list
+     - Consumable tracking
+     - Equip/unequip
+
+134. ✅ **BLoC Shop State** (`shop_bloc.dart`)
+     - Load shop items
+     - Purchase event
+     - Currency update
+
+135. ✅ **Repository** (`shop_repository.dart`)
+     - Get shop items
+     - Process purchase
+     - Check ownership
+
+136. ✅ **Transaction History**
+     - Past purchases
+     - Refund requests (if applicable)
+
+137. ✅ **Featured Section**
+     - Highlight new skins
+     - Seasonal items
+
+138. ✅ **Search & Filter**
+     - Search bar
+     - Sort by price/rarity
+     - Category filter
+
+139. ✅ **Analytics**
+     - Items viewed
+     - Purchase conversion
+     - Revenue tracking
+
+140. ✅ **Error Handling**
+     - Failed transactions
+     - Retry mechanism
+     - Refund logic
+
+---
+
+# 🏆 BÖLÜM 7: PROFILE & ACHIEVEMENTS (Profil ve Başarımlar)
+
+## 📱 Agent Görevi: Kullanıcı İstatistikleri ve İlerleme
+
+### **Dosya Lokasyonu**: `lib/features/profile/`
+
+### **Görev Listesi**:
+
+141. ✅ **Profile Page** (`profile_page.dart`)
+     - Avatar display
+     - Player name
+     - Level & XP bar
+
+142. ✅ **Avatar Editor**
+     - Upload photo
+     - Choose from presets
+     - Frame selection
+
+143. ✅ **Level System**
+     - XP bar (0 → 1000 XP = Level up)
+     - Current level display
+     - Next level requirement
+
+144. ✅ **Stats Overview**
+     - Total matches: 150
+     - Wins: 95
+     - Losses: 55
+     - Win rate: 63%
+     - KO rate: 45%
+
+145. ✅ **Match History**
+     - Last 20 matches
+     - Win/Loss indicator
+     - Opponent name
+     - Date & time
+
+146. ✅ **Achievements Tab**
+     - Achievement cards
+     - Progress bars
+     - Locked/unlocked states
+
+147. ✅ **Achievement Examples**
+     - "First Blood" - Win 1 match
+     - "Combo Master" - 100 combos
+     - "Special Forces" - 50 special moves
+     - "Undefeated" - 10 win streak
+     - "Century Club" - 100 wins
+
+148. ✅ **Achievement Notifications**
+     - Popup on unlock
+     - Reward claim (XP/Coins)
+
+149. ✅ **Leaderboard Integration**
+     - Global rank
+     - Friends rank
+     - Top 100 display
+
+150. ✅ **Rank System**
+     - Bronze → Silver → Gold → Platinum → Diamond
+     - Rank icon display
+     - Seasonal reset
+
+151. ✅ **Friends List**
+     - Add friends
+     - Friend requests
+     - Online status
+
+152. ✅ **Challenge Friends**
+     - Send duel request
+     - Multiplayer match
+
+153. ✅ **Edit Profile**
+     - Change name
+     - Bio text
+     - Privacy settings
+
+154. ✅ **BLoC Profile State** (`profile_bloc.dart`)
+     - Load profile
+     - Update stats
+     - Achievement unlock
+
+155. ✅ **Repository** (`profile_repository.dart`)
+     - Get user data
+     - Save stats
+     - Sync with server
+
+156. ✅ **Analytics**
+     - Profile views
+     - Achievement unlock rate
+
+157. ✅ **Social Sharing**
+     - Share achievements on social media
+     - Screenshot capture
+
+158. ✅ **Badges & Titles**
+     - Earned titles
+     - Equipped title display
+
+159. ✅ **Seasonal Events**
+     - Event-specific achievements
+     - Limited-time badges
+
+160. ✅ **Streak Tracking**
+     - Daily login streak
+     - Win streak
+     - Streak rewards
+
+---
+
+# 🎓 BÖLÜM 8: TUTORIAL & TRAINING (Eğitim Modu)
+
+## 📱 Agent Görevi: Yeni Oyuncu Onboarding
+
+### **Dosya Lokasyonu**: `lib/features/tutorial/`
+
+### **Görev Listesi**:
+
+161. ✅ **Tutorial Flow** (`tutorial_page.dart`)
+     - Step-by-step guide
+     - Skip button
+     - Progress indicator
+
+162. ✅ **Movement Tutorial**
+     - Joystick usage
+     - Walk, jump, crouch
+     - Practice dummy
+
+163. ✅ **Attack Tutorial**
+     - Light punch
+     - Heavy punch
+     - Light kick
+     - Heavy kick
+
+164. ✅ **Defense Tutorial**
+     - Blocking
+     - Dodging
+     - Counter-attack
+
+165. ✅ **Special Moves Tutorial**
+     - Energy bar explanation
+     - Execute special move
+     - Combo tutorial
+
+166. ✅ **Tutorial Overlay**
+     - Highlight UI elements
+     - Arrow pointers
+     - Text bubbles
+
+167. ✅ **Practice Mode**
+     - Infinite health
+     - Reset dummy
+     - Movelist display
+
+168. ✅ **Dummy AI**
+     - Stationary target
+     - Moving target
+     - Attacking dummy (advanced)
+
+169. ✅ **Challenges**
+     - "Land 10 punches"
+     - "Execute 5 combos"
+     - "Block 10 attacks"
+
+170. ✅ **Reward System**
+     - Complete tutorial → 500 coins
+     - Complete challenges → Unlock skin
+
+171. ✅ **BLoC Tutorial State** (`tutorial_bloc.dart`)
+     - Track progress
+     - Completion status
+
+172. ✅ **Repository** (`tutorial_repository.dart`)
+     - Save progress
+     - Check completion
+
+173. ✅ **First-Time Flags**
+     - Show tutorial on first launch
+     - Skip if completed
+
+174. ✅ **Re-playable**
+     - Access from settings
+     - Review anytime
+
+175. ✅ **Analytics**
+     - Tutorial completion rate
+     - Drop-off points
+
+---
+
+# 📊 BÖLÜM 9: LEADERBOARD & RANKINGS (Sıralama Sistemi)
+
+## 📱 Agent Görevi: Rekabetçi Sıralama
+
+### **Dosya Lokasyonu**: `lib/features/leaderboard/`
+
+### **Görev Listesi**:
+
+176. ✅ **Leaderboard Page** (`leaderboard_page.dart`)
+     - Tab bar (Global/Friends/Country)
+     - Scrollable list
+
+177. ✅ **Rank Card Component**
+     - Rank number (#1, #2, #3)
+     - Player avatar
+     - Player name
+     - Points/Trophies
+     - Win rate
+
+178. ✅ **Top 3 Highlight**
+     - Gold, Silver, Bronze medals
+     - Larger card size
+     - Special animation
+
+179. ✅ **Current User Highlight**
+     - Different background color
+     - "You" label
+     - Sticky position (always visible)
+
+180. ✅ **Filter Options**
+     - Daily
+     - Weekly
+     - Monthly
+     - All-time
+
+181. ✅ **Country Filter**
+     - Detect user location
+     - Show country flag
+     - Filter by country
+
+182. ✅ **Friends Leaderboard**
+     - Only show friends
+     - Challenge button
+
+183. ✅ **Points System**
+     - Win = +20 points
+     - Loss = -10 points
+     - KO bonus = +5 points
+
+184. ✅ **Trophy Icons**
+     - Bronze (0-999)
+     - Silver (1000-2499)
+     - Gold (2500-4999)
+     - Platinum (5000+)
+
+185. ✅ **Pagination**
+     - Load top 50
+     - Scroll to load more
+     - Lazy loading
+
+186. ✅ **Search Player**
+     - Search by name
+     - Jump to rank
+
+187. ✅ **Refresh Button**
+     - Pull-to-refresh
+     - Manual refresh button
+
+188. ✅ **BLoC Leaderboard State** (`leaderboard_bloc.dart`)
+     - Load rankings
+     - Filter events
+     - Refresh event
+
+189. ✅ **Repository** (`leaderboard_repository.dart`)
+     - Fetch from server
+     - Cache locally
+
+190. ✅ **Server Integration**
+     - API endpoint
+     - JSON parsing
+     - Error handling
+
+191. ✅ **Offline Mode**
+     - Show cached data
+     - "No internet" message
+
+192. ✅ **Analytics**
+     - Leaderboard views
+     - Most viewed players
+
+193. ✅ **Seasonal Reset**
+     - Reset monthly
+     - Archive past seasons
+
+194. ✅ **Reward Distribution**
+     - Top 10 players → Special rewards
+     - End-of-season prizes
+
+195. ✅ **Cheater Detection**
+     - Flag suspicious scores
+     - Report button
+
+---
+
+# 💎 BÖLÜM 10: CHARACTER UPGRADE SYSTEM (Karakter Güçlendirme)
+
+## 📱 Agent Görevi: RPG-Style Progression
+
+### **Dosya Lokasyonu**: `lib/features/upgrade/`
+
+### **Görev Listesi**:
+
+196. ✅ **Upgrade Page** (`upgrade_page.dart`)
+     - Character selection
+     - Stat display
+     - Upgrade buttons
+
+197. ✅ **Character Stats**
+     - Health: Level 1-10
+     - Attack: Level 1-10
+     - Defense: Level 1-10
+     - Speed: Level 1-10
+     - Special: Level 1-10
+
+198. ✅ **Upgrade Button**
+     - Cost display (Coins)
+     - Level up animation
+     - Stat increase indicator
+
+199. ✅ **Cost Calculation**
+     - Level 1→2: 100 coins
+     - Level 2→3: 200 coins
+     - Exponential growth
+
+200. ✅ **Max Level Indicator**
+     - "MAX" label
+     - Golden border
+
+201. ✅ **Skill Tree**
+     - Unlock special abilities
+     - Prerequisites
+     - Tree visualization
+
+202. ✅ **Passive Abilities**
+     - +5% Health Regen
+     - +10% Critical Chance
+     - -10% Cooldown
+
+203. ✅ **Active Abilities**
+     - New special moves
+     - Enhanced versions
+
+204. ✅ **Currency Requirements**
+     - Coins for basic upgrades
+     - Gems for premium abilities
+
+205. ✅ **Upgrade Animation**
+     - Stat bar fill
+     - Number increment
+     - Particle burst
+
+206. ✅ **Confirmation Dialog**
+     - "Upgrade for 500 coins?"
+     - Yes/No buttons
+
+207. ✅ **Prestige System**
+     - Reset stats
+     - Permanent bonuses
+     - Prestige level display
+
+208. ✅ **BLoC Upgrade State** (`upgrade_bloc.dart`)
+     - Load character stats
+     - Upgrade event
+     - Currency check
+
+209. ✅ **Repository** (`upgrade_repository.dart`)
+     - Save upgrades
+     - Validate transactions
+
+210. ✅ **Analytics**
+     - Most upgraded stats
+     - Upgrade frequency
+
+211. ✅ **Visual Feedback**
+     - Before/after comparison
+     - Stat diff display (+5 Attack)
+
+212. ✅ **Unlock Requirements**
+     - "Reach Level 5 to unlock"
+     - Lock icon
+
+213. ✅ **Downgrade Option**
+     - Refund 50% coins
+     - Confirmation required
+
+214. ✅ **Bulk Upgrade**
+     - "Upgrade All" button
+     - Discount for bulk
+
+215. ✅ **Achievement Integration**
+     - "Fully upgraded character" achievement
+     - Rewards
+
+---
+
+# 🎮 BÖLÜM 11: MULTIPLAYER SYSTEM (Çevrimiçi Çok Oyunculu)
+
+## 📱 Agent Görevi: Online PvP
+
+### **Dosya Lokasyonu**: `lib/features/multiplayer/`
+
+### **Görev Listesi**:
+
+216. ✅ **Multiplayer Lobby** (`multiplayer_page.dart`)
+     - Quick match
+     - Ranked match
+     - Custom room
+
+217. ✅ **Quick Match**
+     - Auto matchmaking
+     - Find opponent (similar rank)
+     - Loading screen
+
+218. ✅ **Ranked Match**
+     - Competitive mode
+     - Rank points at stake
+     - Stricter matchmaking
+
+219. ✅ **Custom Room**
+     - Create room
+     - Room code
+     - Invite friends
+
+220. ✅ **Matchmaking Queue**
+     - "Searching..." animation
+     - Cancel button
+     - Estimated wait time
+
+221. ✅ **Opponent Found**
+     - Opponent profile preview
+     - Countdown (5 seconds)
+     - Character selection
+
+222. ✅ **Connection Quality**
+     - Ping display
+     - Connection bars
+     - Disconnect warning
+
+223. ✅ **Spectator Mode**
+     - Watch ongoing matches
+     - Top matches list
+
+224. ✅ **Chat System**
+     - Pre-set messages
+     - Emoji support
+     - Profanity filter
+
+225. ✅ **Friend Invite**
+     - Invite from friends list
+     - Push notification
+
+226. ✅ **Server Integration**
+     - Firebase Realtime Database
+     - Or custom WebSocket server
+
+227. ✅ **State Synchronization**
+     - Position sync
+     - Animation sync
+     - Health sync
+
+228. ✅ **Lag Compensation**
+     - Client-side prediction
+     - Server reconciliation
+
+229. ✅ **Disconnect Handling**
+     - Opponent disconnected → Auto win
+     - Reconnect option (30 seconds)
+
+230. ✅ **Anti-Cheat**
+     - Server-side validation
+     - Suspicious behavior detection
+
+231. ✅ **BLoC Multiplayer State** (`multiplayer_bloc.dart`)
+     - Matchmaking state
+     - Connection state
+     - Match state
+
+232. ✅ **Repository** (`multiplayer_repository.dart`)
+     - Find match
+     - Send/receive data
+
+233. ✅ **Analytics**
+     - Average match duration
+     - Disconnect rate
+     - Popular game modes
+
+234. ✅ **Tournament Mode**
+     - Bracket system
+     - Entry fee (gems)
+     - Grand prize
+
+235. ✅ **Seasonal Rewards**
+     - End-of-season rank rewards
+     - Exclusive skins
+
+---
+
+# 📢 BÖLÜM 12: AD INTEGRATION (Reklam Entegrasyonu)
+
+## 📱 Agent Görevi: Monetization Strategy
+
+### **Dosya Lokasyonu**: `lib/features/ads/`
+
+### **Görev Listesi**:
+
+236. ✅ **Ad Service Setup** (`ad_service.dart`)
+     - Google Mobile Ads initialization
+     - Test ad unit IDs
+     - Production ad unit IDs
+
+237. ✅ **Rewarded Ad Implementation**
+     - Show after KO (continue option)
+     - Daily reward boost
+     - Currency reward (50 coins)
+
+238. ✅ **Rewarded Ad Button** (`rewarded_ad_button.dart`)
+     - "Watch Ad" button
+     - Loading state
+     - Success callback
+
+239. ✅ **Interstitial Ad**
+     - Show after 3 matches
+     - Show on menu navigation
+     - Frequency cap (1 per 5 minutes)
+
+240. ✅ **Interstitial Trigger** (`interstitial_trigger.dart`)
+     - Auto-trigger logic
+     - User consent check
+
+241. ✅ **Banner Ad**
+     - Bottom banner (optional)
+     - Collapse/expand
+     - Non-intrusive placement
+
+242. ✅ **Ad Loading**
+     - Preload ads
+     - Loading indicator
+     - Timeout handling
+
+243. ✅ **Ad Failure Handling**
+     - "Ad not available" message
+     - Retry button
+     - Fallback reward (reduced)
+
+244. ✅ **User Consent**
+     - GDPR compliance
+     - Consent form
+     - Opt-out option
+
+245. ✅ **Ad-Free Purchase**
+     - IAP to remove ads ($2.99)
+     - Permanent unlock
+
+246. ✅ **Repository** (`ad_repository.dart`)
+     - Load ads
+     - Show ads
+     - Track impressions
+
+247. ✅ **Analytics**
+     - Ad impressions
+     - Click-through rate
+     - Revenue tracking
+
+248. ✅ **A/B Testing**
+     - Different ad placements
+     - Frequency variations
+
+249. ✅ **Reward Validation**
+     - Server-side verification
+     - Prevent ad fraud
+
+250. ✅ **Mediation** (Optional)
+     - AdMob mediation
+     - Multiple ad networks
+
+---
+
+# 🔔 BÖLÜM 13: NOTIFICATIONS & REWARDS (Bildirimler ve Ödüller)
+
+## 📱 Agent Görevi: User Retention
+
+### **Dosya Lokasyonu**: `lib/features/notifications/`
+
+### **Görev Listesi**:
+
+251. ✅ **Push Notification Setup**
+     - Firebase Cloud Messaging
+     - Permission request
+
+252. ✅ **Daily Login Reward**
+     - Day 1: 50 coins
+     - Day 7: 500 coins + 10 gems
+     - Consecutive days tracker
+
+253. ✅ **Reward Claim UI**
+     - Calendar view
+     - Checkmarks for claimed days
+     - Next reward preview
+
+254. ✅ **Energy Refill Notification**
+     - "Your energy is full!"
+     - Deep link to game
+
+255. ✅ **Tournament Reminder**
+     - "Tournament starts in 1 hour"
+     - Opt-in/out
+
+256. ✅ **Friend Request Notification**
+     - "X sent you a friend request"
+     - Accept/decline
+
+257. ✅ **Achievement Unlock Notification**
+     - "You unlocked: Combo Master!"
+     - Reward info
+
+258. ✅ **Update Notification**
+     - "New version available"
+     - Update prompt
+
+259. ✅ **Scheduled Notifications**
+     - Daily reminder (8 PM)
+     - Inactive user re-engagement (3 days)
+
+260. ✅ **In-App Notifications**
+     - Bell icon with badge
+     - Notification center
+
+261. ✅ **Notification History**
+     - List of past notifications
+     - Mark as read
+
+262. ✅ **Settings Integration**
+     - Enable/disable notifications
+     - Category preferences
+
+263. ✅ **Analytics**
+     - Notification open rate
+     - Conversion tracking
+
+264. ✅ **Deep Linking**
+     - Tap notification → Open specific page
+
+265. ✅ **Repository** (`notification_repository.dart`)
+     - Send notifications
+     - Schedule notifications
+
+---
+
+# 🎨 BÖLÜM 14: VISUAL EFFECTS & POLISH (Görsel Efektler)
+
+## 📱 Agent Görevi: Eye Candy
+
+### **Dosya Lokasyonu**: `lib/features/game_engine/effects/`
+
+### **Görev Listesi**:
+
+266. ✅ **Hit Sparks**
+     - Particle burst on impact
+     - Color-coded (yellow/red)
+
+267. ✅ **Dust Clouds**
+     - Ground impact particles
+     - Landing animation
+
+268. ✅ **Energy Aura**
+     - Glow around fighter (special move)
+     - Pulsing animation
+
+269. ✅ **Screen Shake**
+     - Heavy hit camera shake
+     - Earthquake effect (ultimate move)
+
+270. ✅ **Slow Motion**
+     - KO moment slowdown
+     - Winning blow highlight
+
+271. ✅ **Motion Blur**
+     - Fast attacks
+     - Dash effect
+
+272. ✅ **UI Transitions**
+     - Fade in/out
+     - Slide animations
+     - Scale bounce
+
+273. ✅ **Button Animations**
+     - Press: Scale down
+     - Release: Scale up
+     - Glow pulse
+
+274. ✅ **Health Bar Flash**
+     - Red flash on damage
+     - Green flash on heal
+
+275. ✅ **Critical Hit Effect**
+     - "CRITICAL!" text
+     - Lightning bolt icon
+     - Extra screen shake
+
+276. ✅ **Combo Counter**
+     - Number increment animation
+     - "X2", "X3", "X4" multiplier
+     - Color gradient
+
+277. ✅ **Victory Confetti**
+     - Confetti explosion
+     - Falling coins
+
+278. ✅ **Character Outline**
+     - Glow outline on selection
+     - Team color (P1: blue, P2: red)
+
+279. ✅ **Background Parallax**
+     - 5 layers
+     - Different scroll speeds
+
+280. ✅ **Weather Effects** (Optional)
+     - Rain
+     - Snow
+     - Fog
+
+281. ✅ **Shader Effects**
+     - Bloom
+     - Color grading
+     - Vignette
+
+282. ✅ **Sprite Flashing**
+     - Invincibility frames
+     - Hit reaction
+
+283. ✅ **Trail Effect**
+     - Motion trail on fast moves
+     - Afterimage
+
+284. ✅ **Impact Freeze**
+     - 0.1 second pause on hit
+     - "Hit stop" effect
+
+285. ✅ **UI Particles**
+     - Floating sparkles
+     - Ambient effects
+
+---
+
+# 🐛 BÖLÜM 15: TESTING & DEBUGGING (Test ve Hata Ayıklama)
+
+## 📱 Agent Görevi: Quality Assurance
+
+### **Dosya Lokasyonu**: `test/`
+
+### **Görev Listesi**:
+
+286. ✅ **Unit Tests**
+     - Damage calculation test
+     - Combo detection test
+     - AI decision tree test
+
+287. ✅ **Widget Tests**
+     - Health bar widget test
+     - Button tap test
+     - Navigation test
+
+288. ✅ **Integration Tests**
+     - Full fight flow test
+     - Character selection test
+     - Shop purchase test
+
+289. ✅ **Mock Data**
+     - Mock character repository
+     - Mock fight repository
+
+290. ✅ **Test Coverage**
+     - Minimum 70% coverage
+     - Coverage report generation
+
+291. ✅ **Debug Mode**
+     - FPS counter
+     - Hitbox visualization
+     - State inspector
+
+292. ✅ **Logging System**
+     - Error logging
+     - Analytics logging
+     - Crash reporting (Firebase Crashlytics)
+
+293. ✅ **Performance Profiling**
+     - Frame time analysis
+     - Memory usage
+     - CPU usage
+
+294. ✅ **Device Testing**
+     - Low-end devices (2GB RAM)
+     - Mid-range devices
+     - High-end devices
+
+295. ✅ **Platform Testing**
+     - Android (5.0+)
+     - iOS (11.0+)
+     - Web (Chrome)
+
+296. ✅ **Network Testing**
+     - Offline mode
+     - Slow connection
+     - Connection loss recovery
+
+297. ✅ **Edge Cases**
+     - Both players KO at same time
+     - Timer = 0 with equal health
+     - Disconnect during match
+
+298. ✅ **Beta Testing**
+     - Closed beta (50 testers)
+     - Feedback form
+     - Bug reporting
+
+299. ✅ **Analytics Review**
+     - Crash rate < 1%
+     - Average session length
+     - Retention rate
+
+300. ✅ **Final QA Checklist**
+     - All features functional
+     - No critical bugs
+     - Performance benchmarks met
+
+---
+
+# 🚀 BÖLÜM 16: DEPLOYMENT & PUBLISHING (Yayınlama)
+
+## 📱 Agent Görevi: App Store Launch
+
+### **Dosya Lokasyonu**: Root directory
+
+### **Görev Listesi**:
+
+301. ✅ **App Icon**
+     - 1024x1024 PNG
+     - 512x512 PNG (Android)
+     - Adaptive icon (Android)
+
+302. ✅ **Splash Screen**
+     - iOS: LaunchScreen.storyboard
+     - Android: launch_background.xml
+
+303. ✅ **App Name**
+     - "Fighter VS"
+     - Package: com.fightergame.fightervs
+
+304. ✅ **Version Management**
+     - Version: 1.0.0
+     - Build number: 1
+
+305. ✅ **Google Play Console**
+     - Create app listing
+     - Screenshots (5-8)
+     - Feature graphic
+     - App description
+
+306. ✅ **App Store Connect**
+     - Create app
+     - Screenshots (6.5", 5.5")
+     - Preview video (optional)
+
+307. ✅ **Privacy Policy**
+     - Host on website
+     - Link in app
+
+308. ✅ **Terms of Service**
+     - Legal text
+     - Link in app
+
+309. ✅ **Age Rating**
+     - ESRB: T (Teen)
+     - PEGI: 12
+     - Fantasy violence
+
+310. ✅ **In-App Purchases**
+     - Configure IAP products
+     - Test purchases
+
+311. ✅ **Ad Networks**
+     - Add app to AdMob
+     - Create ad units
+
+312. ✅ **Analytics Setup**
+     - Firebase Analytics
+     - Google Analytics
+
+313. ✅ **Crash Reporting**
+     - Firebase Crashlytics
+     - Sentry (optional)
+
+314. ✅ **Beta Release**
+     - TestFlight (iOS)
+     - Google Play Beta
+
+315. ✅ **Production Build**
+     - `flutter build apk --release`
+     - `flutter build ios --release`
+     - `flutter build web --release`
+
+316. ✅ **Code Signing**
+     - Android: Keystore
+     - iOS: Provisioning profile
+
+317. ✅ **Web Hosting**
+     - Firebase Hosting
+     - Deploy web build
+
+318. ✅ **SEO (Web)**
+     - Meta tags
+     - Open Graph tags
+     - Sitemap
+
+319. ✅ **Launch Checklist**
+     - All features tested
+     - Legal documents ready
+     - Marketing materials prepared
+
+320. ✅ **Post-Launch**
+     - Monitor reviews
+     - Track analytics
+     - Plan updates
+
+---
+
+# 📊 BONUS: ANALYTICS & OPTIMIZATION
+
+321. ✅ **User Acquisition Tracking**
+322. ✅ **Retention Analysis**
+323. ✅ **A/B Testing Framework**
+324. ✅ **Performance Monitoring**
+325. ✅ **Revenue Analytics**
+
+---
+
+## 🎯 ÖZET
+
+**Toplam Görev: 325**
+
+| Bölüm | Görev Sayısı |
+|-------|-------------|
+| Splash Screen | 15 |
+| Main Menu | 20 |
+| Character Select | 25 |
+| Fight Scene | 40 |
+| Settings | 20 |
+| Shop | 20 |
+| Profile | 20 |
+| Tutorial | 15 |
+| Leaderboard | 20 |
+| Character Upgrade | 20 |
+| Multiplayer | 20 |
+| Ads | 15 |
+| Notifications | 15 |
+| Visual Effects | 20 |
+| Testing | 15 |
+| Deployment | 20 |
+| Bonus | 5 |
+
+---
+
+**Her agent'a bu listeyi verdiğinde:**
+1. Agent kendi bölümünü alır
+2. Görevleri sırayla tamamlar
+3. BLoC pattern + Clean Architecture kullanır
+4. Code review sonrası sonraki agent'a geçer
+
+**Token sınırı aşılırsa:** Agent "Görev 1-20 tamamlandı, kalan görevler için yeni session" diyecek.
